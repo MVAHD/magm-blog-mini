@@ -1,0 +1,23 @@
+---
+interface Props {
+  tag: string;
+  href?: string;
+  size?: 'sm' | 'md';
+}
+
+const { tag, href, size = 'sm' } = Astro.props;
+
+const baseStyles = 'inline-block rounded-full font-medium transition-colors duration-200';
+const colorStyles = 'bg-(--color-border) text-(--color-text-secondary) hover:bg-(--color-accent) hover:text-white dark:bg-(--color-border-dark) dark:text-(--color-text-secondary-dark) dark:hover:bg-(--color-accent-dark)';
+const sizes = {
+  sm: 'px-2.5 py-0.5 text-xs',
+  md: 'px-3 py-1 text-sm',
+};
+
+const classes = [baseStyles, colorStyles, sizes[size]].join(' ');
+const Element = href ? 'a' : 'span';
+---
+
+<Element href={href} class={classes}>
+  {tag}
+</Element>

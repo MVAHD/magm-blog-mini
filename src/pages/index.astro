@@ -1,0 +1,87 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PostCard from '@components/blog/PostCard.astro';
+import Button from '@components/ui/Button.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '@data/site';
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const featuredPost = sortedPosts[0];
+const recentPosts = sortedPosts.slice(1, 5);
+---
+
+<BaseLayout>
+  <section class="py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-(--color-text) dark:text-(--color-text-dark) leading-tight">
+          Welcome to<br />
+          <span class="text-(--color-accent) dark:text-(--color-accent-dark)">{SITE.title}</span>
+        </h1>
+        <p class="mt-6 text-lg md:text-xl text-(--color-text-secondary) dark:text-(--color-text-secondary-dark)">
+          {SITE.description}
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <Button href="/blog">Read the Blog</Button>
+          <Button href="/about" variant="secondary">Learn More</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {featuredPost && (
+    <section class="py-12 bg-(--color-bg-secondary) dark:bg-(--color-bg-secondary-dark)">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <h2 class="text-2xl font-bold text-(--color-text) dark:text-(--color-text-dark) mb-8">
+          Featured Post
+        </h2>
+        <PostCard post={featuredPost} featured={true} />
+      </div>
+    </section>
+  )}
+
+  {recentPosts.length > 0 && (
+    <section class="py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="text-2xl font-bold text-(--color-text) dark:text-(--color-text-dark)">
+            Recent Posts
+          </h2>
+          <Button href="/blog" variant="ghost" size="sm">
+            View All
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </Button>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2">
+          {recentPosts.map((post) => (
+            <PostCard post={post} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="py-16 bg-(--color-bg-secondary) dark:bg-(--color-bg-secondary-dark)">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mx-auto text-center">
+        <h2 class="text-2xl md:text-3xl font-bold text-(--color-text) dark:text-(--color-text-dark)">
+          Stay Updated
+        </h2>
+        <p class="mt-4 text-(--color-text-secondary) dark:text-(--color-text-secondary-dark)">
+          Subscribe to the RSS feed to get the latest posts delivered to your favorite reader.
+        </p>
+        <div class="mt-6">
+          <Button href="/rss.xml" variant="primary">
+            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6.503 20.752c0 1.794-1.456 3.248-3.251 3.248-1.796 0-3.252-1.454-3.252-3.248 0-1.794 1.456-3.248 3.252-3.248 1.795.001 3.251 1.454 3.251 3.248zm-6.503-12.572v4.811c6.05.062 10.96 4.966 11.022 11.009h4.817c-.062-8.71-7.118-15.758-15.839-15.82zm0-3.368c10.58.046 19.152 8.594 19.183 19.188h4.817c-.03-13.231-10.755-23.954-24-24v4.812z"></path>
+            </svg>
+            Subscribe via RSS
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="py-12 md:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <header class="mb-12">
+        <h1 class="text-3xl md:text-4xl font-bold text-(--color-text) dark:text-(--color-text-dark)">
+          {title}
+        </h1>
+        {description && (
+          <p class="mt-4 text-lg text-(--color-text-secondary) dark:text-(--color-text-secondary-dark)">
+            {description}
+          </p>
+        )}
+      </header>
+      <div class="prose max-w-none">
+        <slot />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

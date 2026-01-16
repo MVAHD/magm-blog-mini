@@ -1,0 +1,55 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import PostHeader from '@components/blog/PostHeader.astro';
+import TableOfContents from '@components/blog/TableOfContents.astro';
+import { formatDate } from '@utils/date';
+import { getReadingTime } from '@utils/reading-time';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const { post, headings } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, tags, author } = post.data;
+const readingTime = getReadingTime(post.body || '');
+---
+
+<BaseLayout title={title} description={description} image={heroImage} article={true}>
+  <article class="py-12 md:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <PostHeader
+        title={title}
+        pubDate={pubDate}
+        updatedDate={updatedDate}
+        author={author}
+        readingTime={readingTime}
+        tags={tags}
+      />
+
+      {heroImage && (
+        <img
+          src={heroImage}
+          alt={title}
+          class="w-full h-64 md:h-96 object-cover rounded-xl mt-8"
+          loading="eager"
+        />
+      )}
+
+      <div class="mt-12 lg:grid lg:grid-cols-[1fr_200px] lg:gap-12">
+        <div class="prose max-w-none">
+          <slot />
+        </div>
+
+        {headings.length > 0 && (
+          <aside class="hidden lg:block">
+            <div class="sticky top-8">
+              <TableOfContents headings={headings} />
+            </div>
+          </aside>
+        )}
+      </div>
+    </div>
+  </article>
+</BaseLayout>

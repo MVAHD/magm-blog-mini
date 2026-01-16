@@ -1,0 +1,31 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  class?: string;
+}
+
+const { variant = 'primary', size = 'md', href, class: className } = Astro.props;
+
+const baseStyles = 'inline-flex items-center justify-center font-medium rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-(--color-accent)';
+
+const variants = {
+  primary: 'bg-(--color-accent) text-white hover:bg-(--color-accent-hover) dark:bg-(--color-accent-dark) dark:hover:bg-blue-500',
+  secondary: 'bg-(--color-bg-secondary) text-(--color-text) border border-(--color-border) hover:bg-(--color-border) dark:bg-(--color-bg-secondary-dark) dark:text-(--color-text-dark) dark:border-(--color-border-dark) dark:hover:bg-(--color-border-dark)',
+  ghost: 'text-(--color-text) hover:bg-(--color-border) dark:text-(--color-text-dark) dark:hover:bg-(--color-border-dark)',
+};
+
+const sizes = {
+  sm: 'px-3 py-1.5 text-sm',
+  md: 'px-4 py-2 text-base',
+  lg: 'px-6 py-3 text-lg',
+};
+
+const classes = [baseStyles, variants[variant], sizes[size], className].filter(Boolean).join(' ');
+const Element = href ? 'a' : 'button';
+---
+
+<Element href={href} class={classes}>
+  <slot />
+</Element>

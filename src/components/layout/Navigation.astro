@@ -1,0 +1,27 @@
+---
+import { SITE } from '@data/site';
+
+const currentPath = Astro.url.pathname;
+---
+
+<nav class="hidden md:flex items-center gap-1">
+  {SITE.navigation.map((item) => {
+    const isActive = currentPath === item.href ||
+      (item.href !== '/' && currentPath.startsWith(item.href));
+
+    return (
+      <a
+        href={item.href}
+        class:list={[
+          'px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+          isActive
+            ? 'text-(--color-accent) dark:text-(--color-accent-dark)'
+            : 'text-(--color-text-secondary) hover:text-(--color-text) hover:bg-(--color-border) dark:text-(--color-text-secondary-dark) dark:hover:text-(--color-text-dark) dark:hover:bg-(--color-border-dark)',
+        ]}
+        aria-current={isActive ? 'page' : undefined}
+      >
+        {item.name}
+      </a>
+    );
+  })}
+</nav>

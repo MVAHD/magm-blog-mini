@@ -1,0 +1,68 @@
+---
+import Navigation from './Navigation.astro';
+import ThemeToggle from '@components/ui/ThemeToggle.astro';
+import { SITE } from '@data/site';
+---
+
+<header class="sticky top-0 z-40 w-full border-b border-(--color-border) dark:border-(--color-border-dark) bg-(--color-bg)/80 dark:bg-(--color-bg-dark)/80 backdrop-blur-md">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16">
+      <a
+        href="/"
+        class="text-xl font-bold text-(--color-text) dark:text-(--color-text-dark) hover:text-(--color-accent) dark:hover:text-(--color-accent-dark) transition-colors"
+      >
+        {SITE.title}
+      </a>
+
+      <div class="flex items-center gap-4">
+        <Navigation />
+        <ThemeToggle />
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-label="Toggle menu"
+          class="md:hidden p-2 rounded-lg text-(--color-text-secondary) hover:text-(--color-text) hover:bg-(--color-border) dark:text-(--color-text-secondary-dark) dark:hover:text-(--color-text-dark) dark:hover:bg-(--color-border-dark) transition-colors"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path id="hamburger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            <path id="close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden border-t border-(--color-border) dark:border-(--color-border-dark) bg-(--color-bg) dark:bg-(--color-bg-dark)"
+  >
+    <nav class="px-4 py-4 space-y-2">
+      {SITE.navigation.map((item) => (
+        <a
+          href={item.href}
+          class="block px-3 py-2 rounded-lg text-(--color-text-secondary) hover:text-(--color-text) hover:bg-(--color-border) dark:text-(--color-text-secondary-dark) dark:hover:text-(--color-text-dark) dark:hover:bg-(--color-border-dark) transition-colors"
+        >
+          {item.name}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  function initMobileMenu() {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    const hamburger = document.getElementById('hamburger-icon');
+    const close = document.getElementById('close-icon');
+
+    toggle?.addEventListener('click', () => {
+      const isOpen = menu?.classList.toggle('hidden');
+      hamburger?.classList.toggle('hidden', !isOpen);
+      close?.classList.toggle('hidden', isOpen);
+    });
+  }
+
+  initMobileMenu();
+  document.addEventListener('astro:after-swap', initMobileMenu);
+</script>

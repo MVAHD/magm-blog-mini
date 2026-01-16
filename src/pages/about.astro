@@ -1,0 +1,60 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import Button from '@components/ui/Button.astro';
+import { SITE } from '@data/site';
+---
+
+<PageLayout
+  title="About"
+  description="Learn more about this blog and its author."
+>
+  <div class="prose max-w-none">
+    <p class="text-lg">
+      Hi there! Welcome to {SITE.title}, a blog dedicated to sharing knowledge about web development, design, and technology.
+    </p>
+
+    <h2>About This Blog</h2>
+    <p>
+      This blog is built with <a href="https://astro.build" target="_blank" rel="noopener">Astro</a>, a modern static site generator that prioritizes performance. The design focuses on readability and accessibility, ensuring a great experience for all readers.
+    </p>
+
+    <h3>What You'll Find Here</h3>
+    <ul>
+      <li><strong>Web Development</strong> - Tutorials, tips, and best practices for building modern websites</li>
+      <li><strong>Design</strong> - UI/UX insights and CSS techniques</li>
+      <li><strong>Accessibility</strong> - Creating inclusive web experiences</li>
+      <li><strong>Performance</strong> - Optimization strategies for faster sites</li>
+    </ul>
+
+    <h2>About the Author</h2>
+    <p>
+      I'm a passionate developer who loves building things for the web. With years of experience in frontend development, I enjoy sharing what I've learned with others.
+    </p>
+
+    <h2>Get in Touch</h2>
+    <p>
+      Have questions, suggestions, or just want to say hi? Feel free to reach out through social media or subscribe to the RSS feed to stay updated.
+    </p>
+
+    <div class="flex flex-wrap gap-4 mt-8 not-prose">
+      <Button href={SITE.socialLinks.twitter} variant="secondary">
+        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+        </svg>
+        Twitter
+      </Button>
+      <Button href={SITE.socialLinks.github} variant="secondary">
+        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+        </svg>
+        GitHub
+      </Button>
+      <Button href="/rss.xml" variant="secondary">
+        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M6.503 20.752c0 1.794-1.456 3.248-3.251 3.248-1.796 0-3.252-1.454-3.252-3.248 0-1.794 1.456-3.248 3.252-3.248 1.795.001 3.251 1.454 3.251 3.248zm-6.503-12.572v4.811c6.05.062 10.96 4.966 11.022 11.009h4.817c-.062-8.71-7.118-15.758-15.839-15.82zm0-3.368c10.58.046 19.152 8.594 19.183 19.188h4.817c-.03-13.231-10.755-23.954-24-24v4.812z"></path>
+        </svg>
+        RSS Feed
+      </Button>
+    </div>
+  </div>
+</PageLayout>

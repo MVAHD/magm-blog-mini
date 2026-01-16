@@ -1,0 +1,17 @@
+---
+interface Props {
+  class?: string;
+  hover?: boolean;
+}
+
+const { class: className, hover = false } = Astro.props;
+
+const baseStyles = 'rounded-xl bg-(--color-bg-secondary) dark:bg-(--color-bg-secondary-dark) border border-(--color-border) dark:border-(--color-border-dark)';
+const hoverStyles = hover ? 'transition-all duration-200 hover:shadow-lg hover:-translate-y-1 hover:border-(--color-accent) dark:hover:border-(--color-accent-dark)' : '';
+
+const classes = [baseStyles, hoverStyles, className].filter(Boolean).join(' ');
+---
+
+<div class={classes}>
+  <slot />
+</div>
